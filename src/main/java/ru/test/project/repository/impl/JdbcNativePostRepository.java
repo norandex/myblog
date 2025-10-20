@@ -9,8 +9,8 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import ru.test.project.entity.CommentEntity;
-import ru.test.project.entity.TagEntity;
 import ru.test.project.entity.PostEntity;
+import ru.test.project.entity.TagEntity;
 import ru.test.project.model.SearchCriteria;
 import ru.test.project.repository.PostRepository;
 
@@ -175,7 +175,7 @@ public class JdbcNativePostRepository implements PostRepository {
             addCommentsToPosts(post);
             return Optional.ofNullable(post);
         } catch (EmptyResultDataAccessException e) {
-                return Optional.empty();
+            return Optional.empty();
         }
     }
 
@@ -269,7 +269,7 @@ public class JdbcNativePostRepository implements PostRepository {
     }
 
     private void addRecordsToJoinTable(PostEntity postEntity) {
-        for (TagEntity te: postEntity.getTags()) {
+        for (TagEntity te : postEntity.getTags()) {
             jdbcTemplate.update("insert into post_tags(post_id, tag_id) values(?, ?)",
                     postEntity.getId(), te.getId());
         }

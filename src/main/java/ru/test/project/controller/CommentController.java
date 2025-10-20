@@ -39,7 +39,7 @@ public class CommentController {
     @PutMapping("/{postId}/comments/{commentId}")
     public CommentDto editComment(@PathVariable(name = "postId") Long postId,
                                   @PathVariable(name = "commentId") Long commentId,
-                                 @RequestBody @Valid CommentUpdateDto comment) {
+                                  @RequestBody @Valid CommentUpdateDto comment) {
         return commentService.updateComment(postId, commentId, comment);
     }
 

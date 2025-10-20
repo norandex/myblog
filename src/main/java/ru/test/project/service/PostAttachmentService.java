@@ -1,6 +1,5 @@
 package ru.test.project.service;
 
-import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
 
 public interface PostAttachmentService {
